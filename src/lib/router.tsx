@@ -20,10 +20,15 @@ const RouterContext = createContext<RouterContextValue>({
   navigate: () => {},
 });
 
+const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
 function normalizePath(pathname: string): string {
-  if (!pathname || pathname === '/') return '/';
-  const cleaned = pathname.replace(/\/+$/, '');
-  return cleaned || '/';
+  let clean = pathname || '/';
+  if (BASE_PATH && clean.startsWith(BASE_PATH)) {
+    clean = clean.slice(BASE_PATH.length) || '/';
+  }
+  clean = clean.replace(/\/+$/, '');
+  return clean || '/';
 }
 
 function updateSeoMetadata(pathname: string) {
@@ -43,7 +48,7 @@ function updateSeoMetadata(pathname: string) {
   setMeta('meta[name="twitter:title"]', 'content', seo.title);
   setMeta('meta[name="twitter:description"]', 'content', seo.description);
 
-  const canonicalUrl = `${window.location.origin}${pathname}`;
+  const canonicalUrl = `${window.location.origin}${BASE_PATH}${pathname}`;
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) {
     canonical = document.createElement('link');
@@ -53,7 +58,6 @@ function updateSeoMetadata(pathname: string) {
   canonical.setAttribute('href', canonicalUrl);
   setMeta('meta[property="og:url"]', 'content', canonicalUrl);
 
-  // Atualiza JSON-LD dinâmico para /treinamentos (Course) ou remove quando fora
   const existingCoursesSchema = document.getElementById('wolflower-schema-courses');
   if (pathname === '/treinamentos') {
     const courseItems = siteContent.courses.map((course, idx) => ({
@@ -135,7 +139,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const [rawPath, rawHash] = to.split('#');
     const nextPath = normalizePath(rawPath || '/');
     const nextHash = rawHash ? `#${rawHash}` : '';
-    const fullUrl = `${nextPath}${nextHash}`;
+    const fullUrl = `${BASE_PATH}${nextPath}${nextHash}`;
 
     if (nextPath !== currentPath || window.location.hash !== nextHash) {
       window.history.pushState({}, '', fullUrl);

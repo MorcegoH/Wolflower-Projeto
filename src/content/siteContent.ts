@@ -54,6 +54,13 @@ export function buildWhatsAppHref(rawNumber: string, message: string): string {
   return `https://wa.me/${digits}?text=${encodedMsg}`;
 }
 
+const BASE_URL = import.meta.env.BASE_URL || '/';
+
+function withBase(assetPath: string): string {
+  const cleanBase = BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`;
+  return `${cleanBase}${assetPath.replace(/^\/+/, '')}`;
+}
+
 export const siteContent = {
   brand: {
     name: 'Wolflower',
@@ -83,19 +90,19 @@ export const siteContent = {
 
   media: {
     portLogistics: {
-      src: '/src/assets/images/ops_port_logistics_1797109836235.jpg',
+      src: withBase('src/assets/images/ops_port_logistics_1797109836235.jpg'),
       alt: 'Terminal portuário de contêineres e logística internacional ao entardecer',
     },
     warehouseSupply: {
-      src: '/src/assets/images/ops_warehouse_supply_1797109836657.jpg',
+      src: withBase('src/assets/images/ops_warehouse_supply_1797109836657.jpg'),
       alt: 'Centro de distribuição industrial organizado com corredores de armazenagem',
     },
     projectBoard: {
-      src: '/src/assets/images/ops_project_board_1797109837646.jpg',
+      src: withBase('src/assets/images/ops_project_board_1797109837646.jpg'),
       alt: 'Sala executiva com quadro estruturado de planejamento de projetos e indicadores',
     },
     trainingRoom: {
-      src: '/src/assets/images/academy_training_room_1797109838784.jpg',
+      src: withBase('src/assets/images/academy_training_room_1797109838784.jpg'),
       alt: 'Sala de treinamento corporativo da Wolflower Academy durante capacitação prática',
     },
   },
