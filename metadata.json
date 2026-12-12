@@ -1,0 +1,6 @@
+{
+  "name": "Wolflower Business Consulting",
+  "description": "Consultoria e treinamentos em operações e clientes. Da compra à recompra: estruturamos compras estratégicas, supply chain, comércio exterior, projetos e customer success.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
