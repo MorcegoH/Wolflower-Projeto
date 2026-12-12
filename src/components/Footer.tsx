@@ -1,7 +1,7 @@
 import React from 'react';
 import { isPlaceholder, siteContent, buildWhatsAppHref } from '../content/siteContent';
 import { trackEvent } from '../lib/analytics';
-import { useRouter } from '../lib/router';
+import { appHref, useRouter } from '../lib/router';
 import { PlaceholderText } from './PlaceholderMarker';
 import { WolflowerLogo } from './WolflowerLogo';
 
@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
           {/* Coluna 1: Marca e posicionamento */}
           <div className="md:col-span-5">
             <a
-              href="/"
+              href={appHref('/')}
               onClick={(e) => handleNav(e, '/')}
               className="inline-flex items-center"
               aria-label="Wolflower Business Consulting"
@@ -61,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
             <ul className="mt-4 space-y-2.5 text-[15px]">
               <li>
                 <a
-                  href="/solucoes"
+                  href={appHref('/solucoes')}
                   onClick={(e) => handleNav(e, '/solucoes')}
                   className="inline-flex min-h-[36px] items-center text-[var(--text-on-hero-secondary)] transition-colors hover:text-[var(--text-gold-on-hero)]"
                 >
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
               </li>
               <li>
                 <a
-                  href="/treinamentos"
+                  href={appHref('/treinamentos')}
                   onClick={(e) => handleNav(e, '/treinamentos')}
                   className="inline-flex min-h-[36px] items-center text-[var(--text-on-hero-secondary)] transition-colors hover:text-[var(--text-gold-on-hero)]"
                 >
@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
               </li>
               <li>
                 <a
-                  href="/sobre"
+                  href={appHref('/sobre')}
                   onClick={(e) => handleNav(e, '/sobre')}
                   className="inline-flex min-h-[36px] items-center text-[var(--text-on-hero-secondary)] transition-colors hover:text-[var(--text-gold-on-hero)]"
                 >
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
               </li>
               <li>
                 <a
-                  href="/diagnostico"
+                  href={appHref('/diagnostico')}
                   onClick={(e) => handleNav(e, '/diagnostico')}
                   className="inline-flex min-h-[36px] items-center font-semibold text-[var(--text-gold-on-hero)] transition-colors hover:text-[var(--text-on-hero)]"
                 >
@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
               </li>
               <li>
                 <a
-                  href="/contato"
+                  href={appHref('/contato')}
                   onClick={(e) => handleNav(e, '/contato')}
                   className="inline-flex min-h-[36px] items-center text-[var(--text-on-hero-secondary)] transition-colors hover:text-[var(--text-gold-on-hero)]"
                 >
@@ -181,7 +181,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <a
-              href="/privacidade"
+              href={appHref('/privacidade')}
               onClick={(e) => handleNav(e, '/privacidade')}
               className="inline-flex min-h-[40px] items-center hover:text-[var(--text-gold-on-hero)]"
             >

@@ -4,7 +4,7 @@ import { OperationalImage } from '../components/OperationalImage';
 import { Reveal } from '../components/Reveal';
 import { buildWhatsAppHref, siteContent } from '../content/siteContent';
 import { trackEvent } from '../lib/analytics';
-import { useRouter } from '../lib/router';
+import { appHref, useRouter } from '../lib/router';
 
 export const SolucoesPage: React.FC = () => {
   const { navigate } = useRouter();
@@ -184,7 +184,7 @@ export const SolucoesPage: React.FC = () => {
 
                   <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-[var(--border-subtle)] pt-5">
                     <a
-                      href="/diagnostico"
+                      href={appHref('/diagnostico')}
                       onClick={(e) => handleNav(e, '/diagnostico')}
                       className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-5 py-2.5 text-sm font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
                     >
@@ -233,7 +233,7 @@ export const SolucoesPage: React.FC = () => {
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
-                href="/diagnostico"
+                href={appHref('/diagnostico')}
                 onClick={(e) => handleNav(e, '/diagnostico')}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-6 py-3 text-sm font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
               >

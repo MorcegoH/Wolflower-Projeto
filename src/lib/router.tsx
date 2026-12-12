@@ -22,6 +22,12 @@ const RouterContext = createContext<RouterContextValue>({
 
 const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
+export function appHref(to: string): string {
+  if (!to.startsWith('/')) return to;
+  if (!BASE_PATH) return to;
+  return to === '/' ? `${BASE_PATH}/` : `${BASE_PATH}${to}`;
+}
+
 function normalizePath(pathname: string): string {
   let clean = pathname || '/';
   if (BASE_PATH && clean.startsWith(BASE_PATH)) {

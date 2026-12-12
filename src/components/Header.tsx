@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, MessageCircle, Moon, Sun, X } from 'lucide-react';
 import { buildWhatsAppHref, siteContent } from '../content/siteContent';
 import { trackEvent } from '../lib/analytics';
-import { useRouter } from '../lib/router';
+import { appHref, useRouter } from '../lib/router';
 import { useTheme } from '../lib/theme';
 import { WolflowerLogo } from './WolflowerLogo';
 
@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
           }`}
         >
           <a
-            href="/"
+            href={appHref('/')}
             onClick={(e) => handleLinkClick(e, '/')}
             className="inline-flex min-h-[44px] items-center whitespace-nowrap shrink-0"
             aria-label="Voltar para a página inicial da Wolflower"
@@ -96,7 +96,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
       >
         {/* Zona 1: Wordmark em linha única */}
         <a
-          href="/"
+          href={appHref('/')}
           onClick={(e) => handleLinkClick(e, '/')}
           className="inline-flex min-h-[44px] items-center whitespace-nowrap shrink-0"
           aria-label="Wolflower - Página inicial"
@@ -114,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
             return (
               <a
                 key={item.href}
-                href={item.href}
+                href={appHref(item.href)}
                 onClick={(e) => handleLinkClick(e, item.href)}
                 aria-current={active ? 'page' : undefined}
                 className={`relative inline-flex min-h-[40px] items-center whitespace-nowrap shrink-0 transition-colors duration-200 hover:text-[var(--text-link)] ${
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
           </button>
 
           <a
-            href={siteContent.navigation.primaryCta.href}
+            href={appHref(siteContent.navigation.primaryCta.href)}
             onClick={(e) => handleLinkClick(e, siteContent.navigation.primaryCta.href)}
             className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[var(--btn-primary-bg)] px-4 py-2 text-sm font-bold text-[var(--btn-primary-text)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] whitespace-nowrap shrink-0"
           >
@@ -184,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
               return (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={appHref(item.href)}
                   onClick={(e) => handleLinkClick(e, item.href)}
                   aria-current={active ? 'page' : undefined}
                   className={`inline-flex min-h-[44px] items-center border-b border-[var(--border-subtle)] text-base transition-colors ${

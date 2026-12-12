@@ -4,7 +4,7 @@ import { PlaceholderText } from '../components/PlaceholderMarker';
 import { buildWhatsAppHref, isPlaceholder, siteContent } from '../content/siteContent';
 import { trackEvent } from '../lib/analytics';
 import { submitLead } from '../lib/leadsApi';
-import { useRouter } from '../lib/router';
+import { appHref, useRouter } from '../lib/router';
 
 export const ContatoPage: React.FC = () => {
   const { navigate } = useRouter();
@@ -283,7 +283,7 @@ export const ContatoPage: React.FC = () => {
                       <span>
                         Concordo em ser contatado pela Wolflower e li a{' '}
                         <a
-                          href="/privacidade"
+                          href={appHref('/privacidade')}
                           onClick={(e) => {
                             e.preventDefault();
                             navigate('/privacidade');

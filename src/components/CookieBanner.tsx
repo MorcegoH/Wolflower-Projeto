@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { ConsentPreferences, saveConsent } from '../lib/analytics';
-import { useRouter } from '../lib/router';
+import { appHref, useRouter } from '../lib/router';
 
 interface CookieBannerProps {
   visible: boolean;
@@ -56,7 +56,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
               Usamos cookies essenciais para o funcionamento do site e, somente com a sua
               autorização, cookies analíticos (GA4) para medir acessos e formulários. Leia a{' '}
               <a
-                href="/privacidade"
+                href={appHref('/privacidade')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('/privacidade');

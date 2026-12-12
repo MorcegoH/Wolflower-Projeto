@@ -20,7 +20,7 @@ import { PartnerPhotoPlaceholder, PlaceholderText } from '../components/Placehol
 import { Reveal } from '../components/Reveal';
 import { buildWhatsAppHref, siteContent } from '../content/siteContent';
 import { trackEvent } from '../lib/analytics';
-import { useRouter } from '../lib/router';
+import { appHref, useRouter } from '../lib/router';
 
 const warningIcons = [
   ShoppingBag,
@@ -82,7 +82,7 @@ export const HomePage: React.FC = () => {
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
-                  href="/diagnostico"
+                  href={appHref('/diagnostico')}
                   onClick={(e) => handleNav(e, '/diagnostico', true)}
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-6 py-2.5 text-[15px] font-bold text-[var(--btn-primary-text)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] whitespace-nowrap"
                 >
@@ -241,7 +241,7 @@ export const HomePage: React.FC = () => {
 
                       <div className="mt-7 pt-2">
                         <a
-                          href={card.href}
+                          href={appHref(card.href)}
                           onClick={(e) => handleNav(e, card.href)}
                           className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[var(--text-link)] transition-colors hover:text-[var(--text-link-hover)]"
                         >
@@ -257,7 +257,7 @@ export const HomePage: React.FC = () => {
 
             <div className="relative z-10 mt-10 flex justify-center">
               <a
-                href="/diagnostico"
+                href={appHref('/diagnostico')}
                 onClick={(e) => handleNav(e, '/diagnostico')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-5 py-2.5 text-sm font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
               >
@@ -320,7 +320,7 @@ export const HomePage: React.FC = () => {
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
-                href="/diagnostico"
+                href={appHref('/diagnostico')}
                 onClick={(e) => handleNav(e, '/diagnostico')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-5 py-2.5 text-sm font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
               >
@@ -367,7 +367,7 @@ export const HomePage: React.FC = () => {
 
             <div className="mt-10">
               <a
-                href="/solucoes"
+                href={appHref('/solucoes')}
                 onClick={(e) => handleNav(e, '/solucoes')}
                 className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[var(--text-gold-on-hero)] underline underline-offset-4 hover:text-[var(--text-on-hero)]"
               >
@@ -417,7 +417,7 @@ export const HomePage: React.FC = () => {
 
             <div className="mt-8">
               <a
-                href="/diagnostico"
+                href={appHref('/diagnostico')}
                 onClick={(e) => handleNav(e, '/diagnostico')}
                 className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-[var(--text-link)] hover:text-[var(--text-link-hover)]"
               >
@@ -447,7 +447,7 @@ export const HomePage: React.FC = () => {
 
                 <div className="mt-7">
                   <a
-                    href="/treinamentos"
+                    href={appHref('/treinamentos')}
                     onClick={(e) => handleNav(e, '/treinamentos')}
                     className="inline-flex min-h-[48px] items-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-6 py-3 text-sm font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
                   >
@@ -470,7 +470,7 @@ export const HomePage: React.FC = () => {
               {siteContent.courses.map((course) => (
                 <a
                   key={course.id}
-                  href="/treinamentos"
+                  href={appHref('/treinamentos')}
                   onClick={(e) => handleNav(e, '/treinamentos')}
                   className="flex flex-col justify-between rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--text-link)]"
                 >
@@ -513,7 +513,7 @@ export const HomePage: React.FC = () => {
                 </p>
                 <div className="mt-7">
                   <a
-                    href="/sobre"
+                    href={appHref('/sobre')}
                     onClick={(e) => handleNav(e, '/sobre')}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[var(--text-link)] px-5 py-2.5 text-sm font-bold text-[var(--text-link)] transition-colors hover:bg-[var(--bg-alt)]"
                   >
@@ -542,7 +542,7 @@ export const HomePage: React.FC = () => {
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
               <a
-                href="/diagnostico"
+                href={appHref('/diagnostico')}
                 onClick={(e) => handleNav(e, '/diagnostico')}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-6 py-3 text-[15px] font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)] whitespace-nowrap"
               >

@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink, MapPin } from 'lucide-react';
 import { PartnerPhotoPlaceholder, PlaceholderText } from '../components/PlaceholderMarker';
 import { Reveal } from '../components/Reveal';
 import { isPlaceholder, siteContent } from '../content/siteContent';
-import { useRouter } from '../lib/router';
+import { appHref, useRouter } from '../lib/router';
 
 export const SobrePage: React.FC = () => {
   const { navigate } = useRouter();
@@ -180,7 +180,7 @@ export const SobrePage: React.FC = () => {
             </div>
 
             <a
-              href="/diagnostico"
+              href={appHref('/diagnostico')}
               onClick={(e) => handleNav(e, '/diagnostico')}
               className="inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-6 py-3 text-sm font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)]"
             >
