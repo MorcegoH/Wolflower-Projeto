@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { WolflowerLogo } from '@/components/brand/WolflowerLogo';
 import { AppLink } from '@/components/ui/AppLink';
+import { CompanyLocation } from '@/components/ui/CompanyLocation';
 import { ContactLink } from '@/components/ui/ContactLink';
 import { PlaceholderText } from '@/components/ui/Placeholder';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
@@ -59,15 +60,8 @@ function BrandColumn() {
       <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--text-on-hero-secondary)]">
         {brand.descriptor}. {brand.promise}
       </p>
-      <div className="mt-5 space-y-1.5 text-sm text-[var(--text-on-hero-secondary)]">
-        <div>
-          <span className="opacity-75">Cidade e atuação: </span>
-          <PlaceholderText text={contact.city} tone="dark" />
-        </div>
-        <div>
-          <span className="opacity-75">CNPJ: </span>
-          <PlaceholderText text={contact.cnpj} tone="dark" />
-        </div>
+      <div className="mt-5 text-sm text-[var(--text-on-hero-secondary)]">
+        <CompanyLocation tone="dark" />
       </div>
     </div>
   );

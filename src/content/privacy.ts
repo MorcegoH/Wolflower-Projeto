@@ -5,7 +5,7 @@ export const privacy = {
   sections: [
     {
       heading: '1. Controlador dos dados',
-      body: 'Este site pertence à Wolflower Business Consulting, inscrita no CNPJ [PREENCHER: CNPJ da Wolflower], sediada em [PREENCHER: cidade e estado], e-mail de contato [PREENCHER: e-mail comercial]. Texto-base para revisão com assessoria jurídica.',
+      body: 'Este site pertence à Wolflower Business Consulting, com sede em [PREENCHER: endereço da empresa] e escritório atual em Brasília-DF, e-mail de contato [PREENCHER: e-mail comercial]. Texto-base para revisão com assessoria jurídica.',
     },
     {
       heading: '2. Dados coletados e finalidade',

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import { CompanyLocation } from '@/components/ui/CompanyLocation';
 import { ContactLink } from '@/components/ui/ContactLink';
 import { PlaceholderText } from '@/components/ui/Placeholder';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
@@ -41,8 +42,8 @@ export function ContactChannels() {
         </div>
       </ChannelCard>
 
-      <ChannelCard icon={MapPin} title="Cidade e atuação">
-        <PlaceholderText text={contact.city} />
+      <ChannelCard icon={MapPin} title="Endereço e atuação">
+        <CompanyLocation />
       </ChannelCard>
     </div>
   );

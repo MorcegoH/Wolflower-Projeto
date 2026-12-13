@@ -11,7 +11,6 @@ export const about = {
     title: 'Nossa história',
     content: '[PREENCHER: como e por que a Wolflower nasceu, trajetória de união dos sócios]',
     locationLabel: 'Sede e atuação',
-    locationValue: '[PREENCHER: cidade e se atende todo o Brasil e/ou remotamente]',
   },
   nameMeaning: {
     title: 'O significado de wol·FLOW·er',

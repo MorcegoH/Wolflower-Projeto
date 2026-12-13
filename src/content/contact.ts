@@ -4,7 +4,8 @@ export const contact = {
     'Olá! Vim pelo site da Wolflower e quero conversar sobre a minha operação.',
   email: '[PREENCHER: e-mail comercial]',
   linkedinUrl: '[PREENCHER: link do LinkedIn da empresa]',
-  city: '[PREENCHER: cidade e abrangência de atendimento]',
-  cnpj: '[PREENCHER: CNPJ da Wolflower]',
+  coverage: 'Nacional',
+  address: '[PREENCHER: endereço da empresa]',
+  office: 'Escritório atual Brasília-DF',
   calendarEmbedUrl: '[PREENCHER: link do Calendly ou Google Agenda]',
 };

@@ -20,7 +20,7 @@ Todos os textos ficam em `src/content/`. Para listar o que falta preencher antes
 
 | Para alterar | Arquivo |
 | --- | --- |
-| WhatsApp, e-mail, LinkedIn, CNPJ, cidade, agenda | `contact.ts` |
+| WhatsApp, e-mail, LinkedIn, endereço, atuação, agenda | `contact.ts` |
 | ID do Google Analytics 4 | `tracking.ts` |
 | Menu e links do rodapé | `navigation.ts` |
 | Títulos e descrições para buscadores | `seo.ts` |

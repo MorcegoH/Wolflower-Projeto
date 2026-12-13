@@ -1,4 +1,5 @@
 import { ExternalLink, MapPin } from 'lucide-react';
+import { CompanyLocation } from '@/components/ui/CompanyLocation';
 import { DiagnosticoLink } from '@/components/ui/DiagnosticoLink';
 import { PageHero } from '@/components/ui/PageHero';
 import { PartnerPhotoPlaceholder, PlaceholderText } from '@/components/ui/Placeholder';
@@ -61,7 +62,7 @@ function NameMeaningSection() {
 }
 
 function StorySection() {
-  const { title, content, locationLabel, locationValue } = about.story;
+  const { title, content, locationLabel } = about.story;
 
   return (
     <section className="bg-[var(--bg-alt)] py-16 md:py-20" aria-labelledby="historia-title">
@@ -83,8 +84,8 @@ function StorySection() {
                   <MapPin className="h-4 w-4 text-[var(--text-link)]" aria-hidden="true" />
                   <span>{locationLabel}</span>
                 </div>
-                <div className="mt-3">
-                  <PlaceholderText text={locationValue} />
+                <div className="mt-3 text-sm text-[var(--text-primary)]">
+                  <CompanyLocation />
                 </div>
               </div>
             </div>
