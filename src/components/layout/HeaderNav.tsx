@@ -4,7 +4,6 @@ import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
 import { buttonStyles } from '@/components/ui/buttonStyles';
 import { navigation } from '@/content/navigation';
 import { useRouter } from '@/lib/router';
-import { ThemeToggle } from './ThemeToggle';
 
 export function DesktopNav() {
   const { location } = useRouter();
@@ -67,8 +66,6 @@ export function MobileNav({ onNavigate }: { onNavigate: () => void }) {
             </AppLink>
           );
         })}
-
-        <ThemeToggle layout="row" className="mt-3" />
 
         <WhatsAppLink
           origin="menu_mobile"

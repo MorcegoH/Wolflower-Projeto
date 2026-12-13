@@ -8,7 +8,6 @@ import { applyConsent, getStoredConsent, saveConsent } from './lib/analytics';
 import type { ConsentChoices } from './lib/analytics';
 import { RouterProvider, ScrollToLocation, useRouter } from './lib/router';
 import type { AppRoute } from './lib/routes';
-import { ThemeProvider } from './lib/theme';
 
 // Cada página é baixada só quando visitada. O nome da pasta deve ser igual ao da rota: é assim
 // que build-tools/staticPages.ts encontra o código a pré-carregar.
@@ -24,11 +23,9 @@ const PAGES: Record<AppRoute, ComponentType> = {
 
 export function App() {
   return (
-    <ThemeProvider>
-      <RouterProvider>
-        <AppShell />
-      </RouterProvider>
-    </ThemeProvider>
+    <RouterProvider>
+      <AppShell />
+    </RouterProvider>
   );
 }
 

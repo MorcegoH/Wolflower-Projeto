@@ -30,7 +30,7 @@ Todos os textos ficam em `src/content/`. Para listar o que falta preencher antes
 | Diagnóstico Flow | `diagnostico.ts` |
 | Fotos | `media.ts` (arquivos em `src/assets/images/`) |
 
-As cores dos temas claro e escuro são variáveis no início de `src/index.css`.
+O tema claro ou escuro segue automaticamente o sistema do visitante. As cores de ambos são variáveis no início de `src/index.css`.
 
 ## Estrutura
 
@@ -43,7 +43,7 @@ src/
     forms/       campos e lógica de envio comuns aos formulários
     ui/          botões, links, imagens e outras peças reutilizáveis
     brand/       logotipo e diagrama da marca
-  lib/           rotas, tema, medição, SEO e envio de formulários
+  lib/           rotas, medição, SEO e envio de formulários
 server/          API de formulários: validação, e-mail (Resend) e webhook
 shared/          formato dos formulários, usado pelo site e pelo servidor
 build-tools/     plugins do Vite que geram um HTML por página, sitemap e robots.txt

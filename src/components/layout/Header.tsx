@@ -7,7 +7,6 @@ import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
 import { navigation } from '@/content/navigation';
 import { useRouter } from '@/lib/router';
 import { DesktopNav, MobileNav } from './HeaderNav';
-import { ThemeToggle } from './ThemeToggle';
 
 const SCROLL_THRESHOLD_PX = 24;
 
@@ -30,7 +29,6 @@ export function FocusedHeader() {
     <HeaderBar paddingAtTop="py-3.5">
       <HomeLink />
       <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-        <ThemeToggle />
         <WhatsAppLink
           origin="header_diagnostico"
           className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[8px] border border-[var(--text-link)] px-3 py-2 text-sm font-bold whitespace-nowrap text-[var(--text-link)] transition-colors duration-200 hover:bg-[var(--bg-alt)] sm:gap-2 sm:px-4"
@@ -62,7 +60,6 @@ export function Header() {
       <HomeLink onClick={closeMenu} />
       <DesktopNav />
       <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-        <ThemeToggle className="max-lg:hidden" />
         <AppLink
           to={navigation.primaryCta.href}
           onClick={closeMenu}

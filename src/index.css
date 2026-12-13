@@ -1,7 +1,9 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  /* Controles nativos e barras de rolagem acompanham o tema */
+  color-scheme: light dark;
+
   /* Paleta base da marca */
   --azul-marinho: #0F2D52;
   --azul-medio: #1E4A86;
@@ -73,56 +75,59 @@
   --hero-diagram-copy: #E8EDF3;
 }
 
-.dark {
-  /* Tokens semânticos — Tema Escuro (azul-noite, menos dourado) */
-  --bg-page: #0B1A2E;
-  --bg-alt: #12263F;
-  --bg-card: #12263F;
-  --bg-card-alt: #0B1A2E;
-  --bg-hero: #0F2D52;
-  --bg-hero-card: #12263F;
-  --bg-footer: #0F2D52;
-  --bg-header: rgba(11, 26, 46, 0.96);
-  --bg-placeholder: #12263F;
-  --bg-placeholder-hero: #12263F;
+/* Tema escuro: segue automaticamente a configuração do sistema do visitante */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Tokens semânticos — Tema Escuro (azul-noite, menos dourado) */
+    --bg-page: #0B1A2E;
+    --bg-alt: #12263F;
+    --bg-card: #12263F;
+    --bg-card-alt: #0B1A2E;
+    --bg-hero: #0F2D52;
+    --bg-hero-card: #12263F;
+    --bg-footer: #0F2D52;
+    --bg-header: rgba(11, 26, 46, 0.96);
+    --bg-placeholder: #12263F;
+    --bg-placeholder-hero: #12263F;
 
-  --text-primary: #E8EDF3;
-  --text-heading: #E8EDF3;
-  --text-secondary: #A9B6C6;
-  --text-link: #8DB4E8;
-  --text-link-hover: #E8EDF3;
-  --text-gold: #E6C77A;
-  --text-on-hero: #E8EDF3;
-  --text-on-hero-secondary: #A9B6C6;
-  --text-gold-on-hero: #E6C77A;
+    --text-primary: #E8EDF3;
+    --text-heading: #E8EDF3;
+    --text-secondary: #A9B6C6;
+    --text-link: #8DB4E8;
+    --text-link-hover: #E8EDF3;
+    --text-gold: #E6C77A;
+    --text-on-hero: #E8EDF3;
+    --text-on-hero-secondary: #A9B6C6;
+    --text-gold-on-hero: #E6C77A;
 
-  --border-subtle: #2A4566;
-  --border-strong: #2A4566;
-  --border-input: #A9B6C6;
-  --border-hero: #2A4566;
-  --border-hero-outline: #A9B6C6;
-  --border-gold-accent: #2A4566;
+    --border-subtle: #2A4566;
+    --border-strong: #2A4566;
+    --border-input: #A9B6C6;
+    --border-hero: #2A4566;
+    --border-hero-outline: #A9B6C6;
+    --border-gold-accent: #2A4566;
 
-  --btn-primary-bg: #C89B3C;
-  --btn-primary-hover: #E6C77A;
-  --btn-primary-text: #0F2D52;
+    --btn-primary-bg: #C89B3C;
+    --btn-primary-hover: #E6C77A;
+    --btn-primary-text: #0F2D52;
 
-  --btn-surface-bg: #12263F;
-  --btn-surface-hover: #1E4A86;
-  --btn-surface-text: #E8EDF3;
+    --btn-surface-bg: #12263F;
+    --btn-surface-hover: #1E4A86;
+    --btn-surface-text: #E8EDF3;
 
-  --logo-base: #E8EDF3;
-  --logo-flow: #E6C77A;
-  --logo-hero-base: #E8EDF3;
-  --logo-hero-flow: #E6C77A;
+    --logo-base: #E8EDF3;
+    --logo-flow: #E6C77A;
+    --logo-hero-base: #E8EDF3;
+    --logo-hero-flow: #E6C77A;
 
-  --flow-line: #2A4566;
-  --flow-line-soft: #2A4566;
-  --flow-accent: #8DB4E8;
+    --flow-line: #2A4566;
+    --flow-line-soft: #2A4566;
+    --flow-accent: #8DB4E8;
 
-  --input-bg: #0B1A2E;
-  --scrim-backdrop: rgba(11, 26, 46, 0.78);
-  --photo-filter: brightness(0.9);
+    --input-bg: #0B1A2E;
+    --scrim-backdrop: rgba(11, 26, 46, 0.78);
+    --photo-filter: brightness(0.9);
+  }
 }
 
 @layer base {
