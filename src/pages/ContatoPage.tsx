@@ -200,7 +200,7 @@ export const ContatoPage: React.FC = () => {
                           required
                           value={form.name}
                           onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
@@ -215,7 +215,7 @@ export const ContatoPage: React.FC = () => {
                           type="text"
                           value={form.company}
                           onChange={(e) => setForm((p) => ({ ...p, company: e.target.value }))}
-                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                         />
                       </div>
                     </div>
@@ -234,7 +234,7 @@ export const ContatoPage: React.FC = () => {
                           required
                           value={form.email}
                           onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
@@ -251,7 +251,7 @@ export const ContatoPage: React.FC = () => {
                           placeholder="(00) 00000-0000"
                           value={form.whatsapp}
                           onChange={(e) => setForm((p) => ({ ...p, whatsapp: e.target.value }))}
-                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                         />
                       </div>
                     </div>
@@ -269,7 +269,7 @@ export const ContatoPage: React.FC = () => {
                         required
                         value={form.message}
                         onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                        className="mt-1 w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] p-3.5 text-sm text-[var(--text-primary)]"
+                        className="mt-1 w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] p-3.5 text-base md:text-sm text-[var(--text-primary)]"
                       />
                     </div>
 

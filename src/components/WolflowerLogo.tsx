@@ -20,7 +20,7 @@ export const WolflowerLogo: React.FC<WolflowerLogoProps> = ({
 
   return (
     <span
-      className={`font-display inline-flex items-baseline text-[24px] md:text-[26px] font-semibold tracking-[-0.02em] leading-none whitespace-nowrap select-none ${baseColor} ${className}`}
+      className={`font-display inline-flex items-baseline text-[21px] sm:text-[24px] md:text-[26px] font-semibold tracking-[-0.02em] leading-none whitespace-nowrap select-none ${baseColor} ${className}`}
       aria-label="Wolflower"
     >
       <span>Wol</span>

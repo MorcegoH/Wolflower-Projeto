@@ -49,7 +49,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
       {!customizeOpen ? (
         <aside
           aria-label="Preferências de cookies e privacidade"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 shadow-sm md:inset-x-auto md:bottom-5 md:left-6 md:max-w-xl md:rounded-[8px] md:border"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-sm md:inset-x-auto md:bottom-5 md:left-6 md:max-w-xl md:rounded-[8px] md:border md:pb-4"
         >
           <div className="flex flex-col gap-3">
             <p className="text-sm leading-relaxed text-[var(--text-primary)]">
@@ -99,7 +99,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
           aria-labelledby="lgpd-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--scrim-backdrop)] p-4"
         >
-          <div className="w-full max-w-lg rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
+          <div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <h2
                 id="lgpd-modal-title"

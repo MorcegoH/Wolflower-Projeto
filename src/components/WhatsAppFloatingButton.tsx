@@ -48,7 +48,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
       aria-label="Falar com a Wolflower no WhatsApp"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`fixed right-4 bottom-4 z-30 inline-flex h-[48px] w-[48px] items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] shadow-sm transition-all duration-200 hover:bg-[var(--btn-primary-hover)] md:right-6 md:bottom-6 ${
+      className={`fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 inline-flex h-[48px] w-[48px] items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-text)] shadow-sm transition-all duration-200 hover:bg-[var(--btn-primary-hover)] md:right-6 md:bottom-6 ${
         visible
           ? 'translate-y-0 opacity-100'
           : 'pointer-events-none translate-y-3 opacity-0'

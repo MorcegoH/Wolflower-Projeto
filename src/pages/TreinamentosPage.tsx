@@ -179,7 +179,7 @@ export const TreinamentosPage: React.FC = () => {
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <div
-                className="inline-flex flex-wrap gap-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-alt)] p-1"
+                className="inline-flex w-full sm:w-auto flex-wrap gap-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-alt)] p-1"
                 role="group"
                 aria-label="Filtrar por frente"
               >
@@ -200,7 +200,7 @@ export const TreinamentosPage: React.FC = () => {
               </div>
 
               <div
-                className="inline-flex flex-wrap gap-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-alt)] p-1"
+                className="inline-flex w-full sm:w-auto flex-wrap gap-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-alt)] p-1"
                 role="group"
                 aria-label="Filtrar por modalidade"
               >
@@ -362,7 +362,7 @@ export const TreinamentosPage: React.FC = () => {
                           onChange={(e) =>
                             setWaitlistForm((p) => ({ ...p, name: e.target.value }))
                           }
-                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                         />
                       </div>
 
@@ -381,7 +381,7 @@ export const TreinamentosPage: React.FC = () => {
                           onChange={(e) =>
                             setWaitlistForm((p) => ({ ...p, email: e.target.value }))
                           }
-                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                         />
                       </div>
 
@@ -398,7 +398,7 @@ export const TreinamentosPage: React.FC = () => {
                           onChange={(e) =>
                             setWaitlistForm((p) => ({ ...p, topic: e.target.value }))
                           }
-                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3 text-sm text-[var(--text-primary)]"
+                          className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3 text-base md:text-sm text-[var(--text-primary)]"
                         >
                           {siteContent.courses.map((c) => (
                             <option key={c.id} value={c.title}>
@@ -488,7 +488,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, name: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                           />
                         </div>
                         <div>
@@ -506,7 +506,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, company: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                           />
                         </div>
                       </div>
@@ -527,7 +527,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, role: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                           />
                         </div>
                         <div>
@@ -545,7 +545,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, email: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                           />
                         </div>
                       </div>
@@ -567,7 +567,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, whatsapp: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                           />
                         </div>
                         <div>
@@ -585,7 +585,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, participants: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3.5 text-base md:text-sm text-[var(--text-primary)]"
                           />
                         </div>
                       </div>
@@ -604,7 +604,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, topic: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3 text-base md:text-sm text-[var(--text-primary)]"
                           >
                             {siteContent.courses.map((c) => (
                               <option key={c.id} value={c.title}>
@@ -630,7 +630,7 @@ export const TreinamentosPage: React.FC = () => {
                             onChange={(e) =>
                               setInCompanyForm((p) => ({ ...p, modality: e.target.value }))
                             }
-                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3 text-sm text-[var(--text-primary)]"
+                            className="mt-1 min-h-[44px] w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] px-3 text-base md:text-sm text-[var(--text-primary)]"
                           >
                             <option value="In Company">In Company</option>
                             <option value="Online">Online ao vivo</option>
@@ -653,7 +653,7 @@ export const TreinamentosPage: React.FC = () => {
                           onChange={(e) =>
                             setInCompanyForm((p) => ({ ...p, message: e.target.value }))
                           }
-                          className="mt-1 w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] p-3.5 text-sm text-[var(--text-primary)]"
+                          className="mt-1 w-full rounded-[8px] border border-[var(--border-input)] bg-[var(--input-bg)] p-3.5 text-base md:text-sm text-[var(--text-primary)]"
                         />
                       </div>
 

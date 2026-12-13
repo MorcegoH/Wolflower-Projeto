@@ -60,7 +60,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
             <WolflowerLogo variant="light" />
           </a>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -76,10 +76,11 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent('clique_whatsapp', { origem: 'header_diagnostico' })}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[var(--text-link)] px-4 py-2 text-sm font-bold text-[var(--text-link)] transition-colors duration-200 hover:bg-[var(--bg-alt)] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] items-center gap-1.5 sm:gap-2 rounded-[8px] border border-[var(--text-link)] px-3 sm:px-4 py-2 text-sm font-bold text-[var(--text-link)] transition-colors duration-200 hover:bg-[var(--bg-alt)] whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
-              <span>Falar no WhatsApp</span>
+              <span className="sm:hidden">WhatsApp</span>
+              <span className="hidden sm:inline">Falar no WhatsApp</span>
             </a>
           </div>
         </div>
@@ -134,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
         </nav>
 
         {/* Zona 3: Botão sol/lua (à esquerda no desktop) + ação principal + hambúrguer mobile */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={toggleTheme}
@@ -148,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
           <a
             href={appHref(siteContent.navigation.primaryCta.href)}
             onClick={(e) => handleLinkClick(e, siteContent.navigation.primaryCta.href)}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[var(--btn-primary-bg)] px-4 py-2 text-sm font-bold text-[var(--btn-primary-text)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-[var(--btn-primary-bg)] px-3 sm:px-4 py-2 text-sm font-bold text-[var(--btn-primary-text)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] whitespace-nowrap shrink-0"
           >
             <span className="hidden sm:inline">{siteContent.navigation.primaryCta.label}</span>
             <span className="sm:hidden">Diagnóstico</span>
@@ -175,10 +176,10 @@ export const Header: React.FC<HeaderProps> = ({ focusedMode = false }) => {
       {mobileMenuOpen && (
         <nav
           id="mobile-nav-drawer"
-          className="border-t border-[var(--border-subtle)] bg-[var(--bg-page)] lg:hidden"
+          className="max-h-[calc(100dvh-68px)] overflow-y-auto overscroll-contain border-t border-[var(--border-subtle)] bg-[var(--bg-page)] lg:hidden"
           aria-label="Menu móvel"
         >
-          <div className="wf-container flex flex-col py-3">
+          <div className="wf-container flex flex-col pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             {siteContent.navigation.links.map((item) => {
               const active = currentPath === item.href;
               return (

@@ -27,7 +27,7 @@ export const PlaceholderText: React.FC<PlaceholderTextProps> = ({
 
   return (
     <span
-      className={`inline-block rounded px-2 py-0.5 text-[0.9em] font-medium leading-snug ${toneStyle} ${className}`}
+      className={`inline-block max-w-full break-words rounded px-2 py-0.5 text-[0.9em] font-medium leading-snug ${toneStyle} ${className}`}
     >
       {text}
     </span>

@@ -110,7 +110,7 @@ export const HeroBrandDiagram: React.FC<HeroBrandDiagramProps> = ({ className = 
       {/* 2 & 3. Palavra "Wolflower" com cada letra em span próprio */}
       <p
         aria-label="Wolflower"
-        className="mt-2 font-display text-[56px] leading-[1.06] font-semibold tracking-[-0.02em] whitespace-nowrap select-none sm:text-[68px] lg:text-[74px] xl:text-[88px]"
+        className="mt-2 font-display text-[clamp(40px,12.5vw,56px)] leading-[1.06] font-semibold tracking-[-0.02em] whitespace-nowrap select-none sm:text-[68px] lg:text-[74px] xl:text-[88px]"
       >
         {LETTERS.map((char, index) => {
           const isLit = index >= litStart && index <= litEnd;
@@ -135,7 +135,7 @@ export const HeroBrandDiagram: React.FC<HeroBrandDiagramProps> = ({ className = 
       </p>
 
       {/* 4. Três abas em grade de 3 colunas */}
-      <div className="mt-6 grid grid-cols-3 gap-4 sm:gap-5">
+      <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-5">
         {CYCLE_ORDER.map((key) => {
           const item = STATES[key];
           const isActive = activeState === key;
@@ -145,7 +145,7 @@ export const HeroBrandDiagram: React.FC<HeroBrandDiagramProps> = ({ className = 
               type="button"
               aria-pressed={isActive}
               onClick={() => handleTabClick(key)}
-              className={`group flex flex-col items-start border-t-2 pt-3 text-left ${
+              className={`group flex min-h-[44px] flex-col items-start border-t-2 pt-3 text-left ${
                 reducedMotion
                   ? ''
                   : 'transition-colors duration-[450ms] ease-out'
@@ -156,7 +156,7 @@ export const HeroBrandDiagram: React.FC<HeroBrandDiagramProps> = ({ className = 
               }`}
             >
               <span
-                className={`font-display text-[22px] leading-tight font-semibold italic ${
+                className={`font-display text-[19px] sm:text-[22px] leading-tight font-semibold italic ${
                   reducedMotion ? '' : 'transition-colors duration-[450ms] ease-out'
                 } ${
                   isActive
@@ -167,7 +167,7 @@ export const HeroBrandDiagram: React.FC<HeroBrandDiagramProps> = ({ className = 
                 {item.word}
               </span>
               <span
-                className={`mt-1 text-[13px] leading-snug font-semibold ${
+                className={`mt-1 text-[12px] sm:text-[13px] leading-snug font-semibold ${
                   reducedMotion ? '' : 'transition-colors duration-[450ms] ease-out'
                 } ${
                   isActive
@@ -185,7 +185,7 @@ export const HeroBrandDiagram: React.FC<HeroBrandDiagramProps> = ({ className = 
       {/* 5. Frase que muda conforme o estado */}
       <p
         aria-live="polite"
-        className="mt-5 min-h-[54px] text-[17px] leading-[1.5] text-[var(--hero-diagram-copy)]"
+        className="mt-5 min-h-[78px] sm:min-h-[54px] text-[16px] sm:text-[17px] leading-[1.5] text-[var(--hero-diagram-copy)]"
       >
         {currentConfig.sentence}
       </p>

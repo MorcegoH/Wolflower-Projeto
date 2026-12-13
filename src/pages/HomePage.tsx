@@ -69,7 +69,7 @@ export const HomePage: React.FC = () => {
       >
         <div className="wf-container relative pt-7 pb-10 md:pt-9 md:pb-12">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <p className="text-xs font-bold tracking-[0.14em] text-[var(--text-gold-on-hero)] uppercase">
                 {hero.eyebrow}
               </p>
@@ -84,7 +84,7 @@ export const HomePage: React.FC = () => {
                 <a
                   href={appHref('/diagnostico')}
                   onClick={(e) => handleNav(e, '/diagnostico', true)}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-6 py-2.5 text-[15px] font-bold text-[var(--btn-primary-text)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] whitespace-nowrap"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-5 sm:px-6 py-2.5 text-center text-[15px] font-bold text-[var(--btn-primary-text)] transition-colors duration-200 hover:bg-[var(--btn-primary-hover)] sm:whitespace-nowrap"
                 >
                   <span>{hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
@@ -95,7 +95,7 @@ export const HomePage: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('clique_whatsapp', { origem: 'hero' })}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[8px] border border-[var(--border-hero-outline)] px-6 py-2.5 text-[15px] font-bold text-[var(--text-on-hero)] transition-colors duration-200 hover:bg-[var(--bg-hero-card)] whitespace-nowrap"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[8px] border border-[var(--border-hero-outline)] px-5 sm:px-6 py-2.5 text-center text-[15px] font-bold text-[var(--text-on-hero)] transition-colors duration-200 hover:bg-[var(--bg-hero-card)] sm:whitespace-nowrap"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                   <span>{hero.secondaryCta}</span>
@@ -105,7 +105,7 @@ export const HomePage: React.FC = () => {
               <p className="mt-2.5 text-sm text-[var(--text-gold-on-hero)]">{hero.supportLine}</p>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <HeroBrandDiagram />
             </div>
           </div>
@@ -544,19 +544,19 @@ export const HomePage: React.FC = () => {
               <a
                 href={appHref('/diagnostico')}
                 onClick={(e) => handleNav(e, '/diagnostico')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-6 py-3 text-[15px] font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)] whitespace-nowrap"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[var(--btn-primary-bg)] px-5 sm:px-6 py-3 text-center text-[15px] font-bold text-[var(--btn-primary-text)] transition-colors hover:bg-[var(--btn-primary-hover)] sm:whitespace-nowrap"
               >
                 <span>{finalCta.primaryCta}</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
               </a>
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('clique_whatsapp', { origem: 'chamada_final_home' })}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] border border-[var(--border-hero-outline)] px-6 py-3 text-[15px] font-bold text-[var(--text-on-hero)] transition-colors hover:bg-[var(--bg-hero-card)] whitespace-nowrap"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[8px] border border-[var(--border-hero-outline)] px-5 sm:px-6 py-3 text-center text-[15px] font-bold text-[var(--text-on-hero)] transition-colors hover:bg-[var(--bg-hero-card)] sm:whitespace-nowrap"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
                 <span>{finalCta.secondaryCta}</span>
               </a>
             </div>

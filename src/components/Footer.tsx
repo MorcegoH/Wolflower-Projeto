@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
 
   return (
     <footer className="border-t border-[var(--border-hero)] bg-[var(--bg-footer)] text-[var(--text-on-hero)]">
-      <div className="wf-container py-14 md:py-16">
+      <div className="wf-container pt-14 pb-24 md:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Coluna 1: Marca e posicionamento */}
           <div className="md:col-span-5">

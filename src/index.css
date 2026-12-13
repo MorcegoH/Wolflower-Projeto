@@ -128,17 +128,39 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     color: var(--text-primary);
     background-color: var(--bg-page);
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.6;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 17px;
+    }
   }
 
   @media (min-width: 1024px) {
     html {
       font-size: 18px;
     }
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, .font-display {
@@ -148,7 +170,7 @@
   }
 
   h1 {
-    font-size: 36px;
+    font-size: clamp(30px, 8.2vw, 36px);
     line-height: 1.15;
     letter-spacing: -0.015em;
   }
@@ -161,7 +183,7 @@
   }
 
   h2 {
-    font-size: 28px;
+    font-size: clamp(24px, 6.2vw, 28px);
     line-height: 1.22;
     letter-spacing: -0.01em;
   }
@@ -199,14 +221,21 @@
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .wf-container {
+    padding-left: max(24px, env(safe-area-inset-left));
+    padding-right: max(24px, env(safe-area-inset-right));
+  }
 }
 
 @media (min-width: 768px) {
   .wf-container {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: max(32px, env(safe-area-inset-left));
+    padding-right: max(32px, env(safe-area-inset-right));
   }
 }
 
