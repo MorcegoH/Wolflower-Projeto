@@ -6,7 +6,7 @@ export const home = {
       'Estruturamos compras, supply chain, comércio exterior, projetos e customer success para empresas que cresceram mais rápido que seus processos.',
     primaryCta: 'Agendar Diagnóstico Flow gratuito',
     secondaryCta: 'Falar no WhatsApp',
-    supportLine: 'Conversa de 45 minutos, sem compromisso.',
+    supportLine: 'Uma conversa objetiva, sem compromisso.',
   },
 
   warningSigns: {
@@ -173,7 +173,7 @@ export const home = {
   finalCta: {
     title: 'Vamos colocar sua operação em flow?',
     subtitle:
-      'Em 45 minutos, você sai com as três prioridades que mais pesam no seu resultado.',
+      'Em uma conversa objetiva, você sai com as três prioridades que mais pesam no seu resultado.',
     primaryCta: 'Agendar Diagnóstico Flow',
     secondaryCta: 'Falar no WhatsApp',
   },

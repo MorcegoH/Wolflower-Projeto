@@ -28,7 +28,7 @@ export const seo = {
   '/diagnostico': {
     title: 'Diagnóstico Flow Gratuito | Wolflower Business Consulting',
     description:
-      'Agende 45 minutos gratuitos com um sócio da Wolflower e saia com as três prioridades de maior impacto em custo, prazo e retenção de clientes.',
+      'Agende uma conversa gratuita com um sócio da Wolflower e saia com as três prioridades de maior impacto em custo, prazo e retenção de clientes.',
   },
   '/contato': {
     title: 'Contato | Wolflower Business Consulting',

@@ -17,7 +17,7 @@ export function DiagnosticoForm({ form }: { form: DiagnosticoFormState }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <h2 className="font-display text-2xl font-semibold text-[var(--text-heading)]">
-        Agendar conversa de 45 minutos
+        Agendar uma conversa
       </h2>
 
       <HoneypotField
