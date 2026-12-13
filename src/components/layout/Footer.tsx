@@ -110,15 +110,12 @@ function ChannelsColumn() {
         </li>
         <li>
           <ChannelLabel>WhatsApp</ChannelLabel>
-          <div className="mt-1 flex flex-wrap items-center gap-2">
+          <WhatsAppLink
+            origin="rodape"
+            className="mt-0.5 inline-block text-[var(--text-on-hero)] underline underline-offset-4 hover:text-[var(--text-gold-on-hero)]"
+          >
             <PlaceholderText text={contact.whatsappNumber} tone="dark" />
-            <WhatsAppLink
-              origin="rodape"
-              className="text-sm font-semibold text-[var(--text-gold-on-hero)] underline underline-offset-4 hover:text-[var(--text-on-hero)]"
-            >
-              Abrir conversa
-            </WhatsAppLink>
-          </div>
+          </WhatsAppLink>
         </li>
         <li>
           <ChannelLabel>LinkedIn</ChannelLabel>
