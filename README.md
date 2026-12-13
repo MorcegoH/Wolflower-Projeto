@@ -32,6 +32,10 @@ Todos os textos ficam em `src/content/`. Para listar o que falta preencher antes
 
 O tema claro ou escuro segue automaticamente o sistema do visitante. As cores de ambos são variáveis no início de `src/index.css`.
 
+## Marca
+
+O manual de marca e os arquivos do logotipo ficam em [`docs/marca/`](docs/marca/README.md). Os arquivos de marca que o site carrega (símbolo, logo do rodapé, favicons e imagem de compartilhamento) ficam em `public/brand/`.
+
 ## Estrutura
 
 ```
