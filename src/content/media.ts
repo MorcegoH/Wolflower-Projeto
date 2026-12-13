@@ -1,0 +1,24 @@
+import portLogistics from '@/assets/images/port-logistics.webp';
+import projectBoard from '@/assets/images/project-board.webp';
+import trainingRoom from '@/assets/images/academy-training-room.webp';
+import warehouseSupply from '@/assets/images/warehouse-supply.webp';
+import type { SiteImage } from './types';
+
+export const media = {
+  portLogistics: {
+    src: portLogistics,
+    alt: 'Terminal portuário de contêineres e logística internacional ao entardecer',
+  },
+  warehouseSupply: {
+    src: warehouseSupply,
+    alt: 'Centro de distribuição industrial organizado com corredores de armazenagem',
+  },
+  projectBoard: {
+    src: projectBoard,
+    alt: 'Sala executiva com quadro estruturado de planejamento de projetos e indicadores',
+  },
+  trainingRoom: {
+    src: trainingRoom,
+    alt: 'Sala de treinamento corporativo da Wolflower Academy durante capacitação prática',
+  },
+} satisfies Record<string, SiteImage>;

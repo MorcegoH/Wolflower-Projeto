@@ -216,6 +216,19 @@
   }
 }
 
+/* Molduras usadas em todo o site: a primeira sobre fundos claros, a segunda sobre o azul-marinho */
+@utility wf-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--bg-card);
+}
+
+@utility wf-card-hero {
+  border: 1px solid var(--border-hero);
+  border-radius: 8px;
+  background-color: var(--bg-hero-card);
+}
+
 .wf-container {
   width: 100%;
   max-width: 1200px;

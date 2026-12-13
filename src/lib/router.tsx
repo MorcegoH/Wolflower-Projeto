@@ -1,167 +1,100 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { siteContent } from '../content/siteContent';
+import { createContext, startTransition, useContext, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import { scrollToSection } from './motion';
+import { isAppRoute } from './routes';
+import type { AppRoute } from './routes';
+import { updateSeoMetadata } from './seo';
 
-export type AppRoute =
-  | '/'
-  | '/solucoes'
-  | '/treinamentos'
-  | '/sobre'
-  | '/diagnostico'
-  | '/contato'
-  | '/privacidade';
+interface AppLocation {
+  route: AppRoute;
+  /** Id da seção de destino, sem o "#". */
+  hash: string;
+}
 
 interface RouterContextValue {
-  currentPath: string;
+  location: AppLocation;
   navigate: (to: string) => void;
 }
 
+/** Caminho em que o site está hospedado, sem barra final. Vazio quando está na raiz do domínio. */
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 const RouterContext = createContext<RouterContextValue>({
-  currentPath: '/',
+  location: { route: '/', hash: '' },
   navigate: () => {},
 });
 
-const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
-
+/** Converte um caminho interno ("/contato") no endereço real, considerando o caminho base. */
 export function appHref(to: string): string {
-  if (!to.startsWith('/')) return to;
-  if (!BASE_PATH) return to;
-  return to === '/' ? `${BASE_PATH}/` : `${BASE_PATH}${to}`;
+  return `${BASE_PATH}${to}`;
 }
 
-function normalizePath(pathname: string): string {
-  let clean = pathname || '/';
-  if (BASE_PATH && clean.startsWith(BASE_PATH)) {
-    clean = clean.slice(BASE_PATH.length) || '/';
-  }
-  clean = clean.replace(/\/+$/, '');
-  return clean || '/';
+function stripBasePath(pathname: string): string {
+  const isUnderBase = pathname === BASE_PATH || pathname.startsWith(`${BASE_PATH}/`);
+  return isUnderBase ? pathname.slice(BASE_PATH.length) : pathname;
 }
 
-function updateSeoMetadata(pathname: string) {
-  const seo = siteContent.seo[pathname] ?? siteContent.seo['/'];
-  document.title = seo.title;
-
-  const setMeta = (selector: string, attr: string, value: string) => {
-    const el = document.querySelector(selector);
-    if (el) {
-      el.setAttribute(attr, value);
-    }
-  };
-
-  setMeta('meta[name="description"]', 'content', seo.description);
-  setMeta('meta[property="og:title"]', 'content', seo.title);
-  setMeta('meta[property="og:description"]', 'content', seo.description);
-  setMeta('meta[name="twitter:title"]', 'content', seo.title);
-  setMeta('meta[name="twitter:description"]', 'content', seo.description);
-
-  const canonicalUrl = `${window.location.origin}${BASE_PATH}${pathname}`;
-  let canonical = document.querySelector('link[rel="canonical"]');
-  if (!canonical) {
-    canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonical);
-  }
-  canonical.setAttribute('href', canonicalUrl);
-  setMeta('meta[property="og:url"]', 'content', canonicalUrl);
-
-  const existingCoursesSchema = document.getElementById('wolflower-schema-courses');
-  if (pathname === '/treinamentos') {
-    const courseItems = siteContent.courses.map((course, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      item: {
-        '@type': 'Course',
-        name: course.title,
-        description: course.topics.join('. '),
-        provider: {
-          '@type': 'Organization',
-          name: 'Wolflower Business Consulting',
-        },
-        educationalLevel: course.audience,
-      },
-    }));
-
-    const script =
-      existingCoursesSchema ||
-      Object.assign(document.createElement('script'), {
-        id: 'wolflower-schema-courses',
-        type: 'application/ld+json',
-      });
-
-    script.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Wolflower Academy - Treinamentos Corporativos',
-      itemListElement: courseItems,
-    });
-
-    if (!existingCoursesSchema) {
-      document.head.appendChild(script);
-    }
-  } else if (existingCoursesSchema) {
-    existingCoursesSchema.remove();
-  }
+/** Endereços desconhecidos levam à página inicial. */
+function resolveRoute(path: string): AppRoute {
+  const clean = path.replace(/\/+$/, '') || '/';
+  return isAppRoute(clean) ? clean : '/';
 }
 
-export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentPath, setCurrentPath] = useState<string>(() =>
-    normalizePath(window.location.pathname)
-  );
+function readBrowserLocation(): AppLocation {
+  const { pathname, hash } = window.location;
+  return { route: resolveRoute(stripBasePath(pathname)), hash: hash.slice(1) };
+}
 
-  const scrollToHashOrTop = (hash: string) => {
-    if (hash) {
-      const targetId = hash.replace(/^#/, '');
-      window.setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-  };
+export function RouterProvider({ children }: { children: ReactNode }) {
+  const [location, setLocation] = useState(readBrowserLocation);
 
   useEffect(() => {
-    updateSeoMetadata(currentPath);
-  }, [currentPath]);
+    updateSeoMetadata(location.route, `${window.location.origin}${appHref(location.route)}`);
+  }, [location.route]);
+
+  // A transição mantém a página atual visível enquanto o código da próxima é baixado.
+  const updateLocation = (next: AppLocation) => startTransition(() => setLocation(next));
 
   useEffect(() => {
-    const onPopState = () => {
-      const next = normalizePath(window.location.pathname);
-      setCurrentPath(next);
-      scrollToHashOrTop(window.location.hash);
-    };
+    const onPopState = () => updateLocation(readBrowserLocation());
     window.addEventListener('popstate', onPopState);
-    if (window.location.hash) {
-      scrollToHashOrTop(window.location.hash);
-    }
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = (to: string) => {
-    const [rawPath, rawHash] = to.split('#');
-    const nextPath = normalizePath(rawPath || '/');
-    const nextHash = rawHash ? `#${rawHash}` : '';
-    const fullUrl = `${BASE_PATH}${nextPath}${nextHash}`;
+    const [path = '/', hash = ''] = to.split('#');
+    const route = resolveRoute(path);
+    const url = appHref(hash ? `${route}#${hash}` : route);
 
-    if (nextPath !== currentPath || window.location.hash !== nextHash) {
-      window.history.pushState({}, '', fullUrl);
+    if (url !== window.location.pathname + window.location.hash) {
+      window.history.pushState({}, '', url);
     }
-
-    setCurrentPath(nextPath);
-    scrollToHashOrTop(nextHash);
+    updateLocation({ route, hash });
   };
 
-  return (
-    <RouterContext.Provider value={{ currentPath, navigate }}>
-      {children}
-    </RouterContext.Provider>
-  );
-};
+  return <RouterContext value={{ location, navigate }}>{children}</RouterContext>;
+}
 
 export function useRouter() {
   return useContext(RouterContext);
+}
+
+/**
+ * Posiciona a rolagem a cada navegação. Deve ficar dentro do mesmo <Suspense> da página,
+ * para agir somente depois que a seção de destino existir no documento.
+ */
+export function ScrollToLocation() {
+  const { location } = useRouter();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    const isInitialLoad = isFirstRender.current;
+    isFirstRender.current = false;
+
+    if (location.hash && scrollToSection(location.hash)) return;
+    // Na carga inicial, o próprio navegador restaura a posição de rolagem.
+    if (!isInitialLoad) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location]);
+
+  return null;
 }

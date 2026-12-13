@@ -1,53 +1,50 @@
-import React, { useEffect, useState } from 'react';
-import { CookieBanner } from './components/CookieBanner';
-import { Footer } from './components/Footer';
-import { Header } from './components/Header';
-import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
-import {
-  applyConsentScripts,
-  ConsentPreferences,
-  getStoredConsent,
-} from './lib/analytics';
-import { RouterProvider, useRouter } from './lib/router';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import type { ComponentType } from 'react';
+import { CookieBanner } from './components/layout/CookieBanner';
+import { Footer } from './components/layout/Footer';
+import { FocusedHeader, Header } from './components/layout/Header';
+import { WhatsAppFloatingButton } from './components/layout/WhatsAppFloatingButton';
+import { applyConsent, getStoredConsent, saveConsent } from './lib/analytics';
+import type { ConsentChoices } from './lib/analytics';
+import { RouterProvider, ScrollToLocation, useRouter } from './lib/router';
+import type { AppRoute } from './lib/routes';
 import { ThemeProvider } from './lib/theme';
-import { ContatoPage } from './pages/ContatoPage';
-import { DiagnosticoPage } from './pages/DiagnosticoPage';
-import { HomePage } from './pages/HomePage';
-import { PrivacidadePage } from './pages/PrivacidadePage';
-import { SobrePage } from './pages/SobrePage';
-import { SolucoesPage } from './pages/SolucoesPage';
-import { TreinamentosPage } from './pages/TreinamentosPage';
 
-const AppShell: React.FC = () => {
-  const { currentPath } = useRouter();
-  const [consent, setConsent] = useState<ConsentPreferences | null>(() => getStoredConsent());
-  const [bannerVisible, setBannerVisible] = useState<boolean>(() => getStoredConsent() === null);
+// Cada página é baixada só quando visitada. O nome da pasta deve ser igual ao da rota: é assim
+// que build-tools/staticPages.ts encontra o código a pré-carregar.
+const PAGES: Record<AppRoute, ComponentType> = {
+  '/': lazy(() => import('./pages/home/HomePage')),
+  '/solucoes': lazy(() => import('./pages/solucoes/SolucoesPage')),
+  '/treinamentos': lazy(() => import('./pages/treinamentos/TreinamentosPage')),
+  '/sobre': lazy(() => import('./pages/sobre/SobrePage')),
+  '/diagnostico': lazy(() => import('./pages/diagnostico/DiagnosticoPage')),
+  '/contato': lazy(() => import('./pages/contato/ContatoPage')),
+  '/privacidade': lazy(() => import('./pages/privacidade/PrivacidadePage')),
+};
 
-  useEffect(() => {
-    applyConsentScripts(consent);
-  }, [consent]);
+export function App() {
+  return (
+    <ThemeProvider>
+      <RouterProvider>
+        <AppShell />
+      </RouterProvider>
+    </ThemeProvider>
+  );
+}
 
-  const isFocusedDiagnosisPage = currentPath === '/diagnostico';
+function AppShell() {
+  const { location } = useRouter();
+  const [consent, setConsent] = useState(getStoredConsent);
+  const [isCookieBannerOpen, setIsCookieBannerOpen] = useState(consent === null);
 
-  const renderPage = () => {
-    switch (currentPath) {
-      case '/solucoes':
-        return <SolucoesPage />;
-      case '/treinamentos':
-        return <TreinamentosPage />;
-      case '/sobre':
-        return <SobrePage />;
-      case '/diagnostico':
-        return <DiagnosticoPage />;
-      case '/contato':
-        return <ContatoPage />;
-      case '/privacidade':
-        return <PrivacidadePage />;
-      case '/':
-      default:
-        return <HomePage />;
-    }
+  useEffect(() => applyConsent(consent), [consent]);
+
+  const handleSaveConsent = (choices: ConsentChoices) => {
+    setConsent(saveConsent(choices));
+    setIsCookieBannerOpen(false);
   };
+
+  const Page = PAGES[location.route];
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--bg-page)] text-[var(--text-primary)]">
@@ -58,34 +55,18 @@ const AppShell: React.FC = () => {
         Pular para o conteúdo principal
       </a>
 
-      <Header focusedMode={isFocusedDiagnosisPage} />
+      {location.route === '/diagnostico' ? <FocusedHeader /> : <Header />}
 
       <main id="conteudo-principal" className="flex-1">
-        {renderPage()}
+        <Suspense fallback={<div className="min-h-dvh" />}>
+          <Page />
+          <ScrollToLocation />
+        </Suspense>
       </main>
 
-      <Footer onOpenCookiePreferences={() => setBannerVisible(true)} />
-
+      <Footer onOpenCookiePreferences={() => setIsCookieBannerOpen(true)} />
       <WhatsAppFloatingButton />
-
-      <CookieBanner
-        visible={bannerVisible}
-        currentConsent={consent}
-        onClose={(updated) => {
-          setConsent(updated);
-          setBannerVisible(false);
-        }}
-      />
+      {isCookieBannerOpen && <CookieBanner currentChoices={consent} onSave={handleSaveConsent} />}
     </div>
-  );
-};
-
-export default function App() {
-  return (
-    <ThemeProvider>
-      <RouterProvider>
-        <AppShell />
-      </RouterProvider>
-    </ThemeProvider>
   );
 }

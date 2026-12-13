@@ -1,91 +1,81 @@
-import { isPlaceholder, siteContent } from '../content/siteContent';
+import { tracking } from '@/content/tracking';
+import { isPlaceholder } from './placeholder';
+import { readStorage, writeStorage } from './storage';
 
-export interface ConsentPreferences {
-  necessary: true;
+export interface ConsentChoices {
   analytics: boolean;
   marketing: boolean;
+}
+
+export interface ConsentPreferences extends ConsentChoices {
+  necessary: true;
   decidedAt: string;
 }
 
-export type AnalyticsEventName =
+type AnalyticsEventName =
   | 'clique_whatsapp'
   | 'envio_diagnostico'
   | 'envio_treinamento'
   | 'envio_contato'
   | 'clique_cta_hero';
 
-const CONSENT_STORAGE_KEY = 'wf_lgpd_consent_v1';
-
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: (...args: unknown[]) => void;
-    lintrk?: (...args: unknown[]) => void;
-    _wfGaLoaded?: boolean;
-    _wfMarketingLoaded?: boolean;
+    [gaDisableFlag: `ga-disable-${string}`]: boolean;
   }
 }
 
+const CONSENT_STORAGE_KEY = 'wf_lgpd_consent_v1';
+
 export function getStoredConsent(): ConsentPreferences | null {
+  const raw = readStorage(CONSENT_STORAGE_KEY);
+  if (!raw) return null;
+
   try {
-    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<ConsentPreferences>;
-    if (typeof parsed.analytics !== 'boolean' || typeof parsed.marketing !== 'boolean') {
+    const stored = JSON.parse(raw) as Partial<ConsentPreferences>;
+    if (typeof stored.analytics !== 'boolean' || typeof stored.marketing !== 'boolean') {
       return null;
     }
     return {
       necessary: true,
-      analytics: parsed.analytics,
-      marketing: parsed.marketing,
-      decidedAt: parsed.decidedAt || new Date().toISOString(),
+      analytics: stored.analytics,
+      marketing: stored.marketing,
+      decidedAt: stored.decidedAt ?? new Date().toISOString(),
     };
   } catch {
     return null;
   }
 }
 
-export function saveConsent(prefs: Omit<ConsentPreferences, 'necessary' | 'decidedAt'>): ConsentPreferences {
-  const full: ConsentPreferences = {
+export function saveConsent(choices: ConsentChoices): ConsentPreferences {
+  const consent: ConsentPreferences = {
     necessary: true,
-    analytics: prefs.analytics,
-    marketing: prefs.marketing,
+    ...choices,
     decidedAt: new Date().toISOString(),
   };
-
-  try {
-    window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(full));
-  } catch {
-    // Ignora falhas de armazenamento privado
-  }
-
-  applyConsentScripts(full);
-  return full;
+  writeStorage(CONSENT_STORAGE_KEY, JSON.stringify(consent));
+  return consent;
 }
 
-export function applyConsentScripts(prefs: ConsentPreferences | null) {
-  if (!prefs) return;
+/** Liga ou desliga a medição conforme a escolha atual do visitante. */
+export function applyConsent(consent: ConsentPreferences | null): void {
+  const gaId = tracking.ga4Id;
+  if (isPlaceholder(gaId)) return;
 
-  if (prefs.analytics) {
-    loadGa4IfConfigured();
-  }
+  const analyticsAllowed = consent?.analytics ?? false;
+  // Chave oficial do GA4: interrompe a coleta mesmo com o script já carregado.
+  window[`ga-disable-${gaId}`] = !analyticsAllowed;
 
-  if (prefs.marketing) {
-    initMarketingTagsIfConfigured();
-  }
+  if (analyticsAllowed && !window.gtag) loadGa4(gaId);
 }
 
-function loadGa4IfConfigured() {
-  const gaId = siteContent.tracking.ga4Id;
-  if (isPlaceholder(gaId) || window._wfGaLoaded) {
-    return;
-  }
-
-  window._wfGaLoaded = true;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+function loadGa4(gaId: string): void {
+  window.dataLayer = window.dataLayer ?? [];
+  window.gtag = function gtag() {
+    // O gtag.js só reconhece comandos enviados como `arguments`; um array comum é ignorado.
+    window.dataLayer?.push(arguments);
   };
   window.gtag('js', new Date());
   window.gtag('config', gaId, { anonymize_ip: true });
@@ -96,32 +86,6 @@ function loadGa4IfConfigured() {
   document.head.appendChild(script);
 }
 
-/**
- * Pontos prontos para ativação futura de Meta Pixel e LinkedIn Insight Tag
- * mediante consentimento explícito na categoria Marketing.
- */
-function initMarketingTagsIfConfigured() {
-  if (window._wfMarketingLoaded) return;
-  const { metaPixelId, linkedinPartnerId } = siteContent.tracking;
-
-  if (!isPlaceholder(metaPixelId)) {
-    // Ponto pronto para inicialização do Meta Pixel quando o ID for preenchido
-    window._wfMarketingLoaded = true;
-  }
-
-  if (!isPlaceholder(linkedinPartnerId)) {
-    // Ponto pronto para inicialização do LinkedIn Insight Tag quando o ID for preenchido
-    window._wfMarketingLoaded = true;
-  }
-}
-
-export function trackEvent(event: AnalyticsEventName, params?: Record<string, string>) {
-  const consent = getStoredConsent();
-  if (!consent?.analytics) {
-    return;
-  }
-
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', event, params ?? {});
-  }
+export function trackEvent(event: AnalyticsEventName, params: Record<string, string> = {}): void {
+  if (getStoredConsent()?.analytics) window.gtag?.('event', event, params);
 }
