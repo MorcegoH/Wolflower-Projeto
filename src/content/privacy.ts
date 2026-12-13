@@ -5,7 +5,7 @@ export const privacy = {
   sections: [
     {
       heading: '1. Controlador dos dados',
-      body: 'Este site pertence à Wolflower Business Consulting, com sede em [PREENCHER: endereço da empresa] e escritório atual em Brasília-DF, e-mail de contato [PREENCHER: e-mail comercial]. Texto-base para revisão com assessoria jurídica.',
+      body: 'Este site pertence à Wolflower Business Consulting, com sede na Rua Angelina N. Do Carmos, nº 215 - Arujá, SP, 07400-880 e escritório de atuação em Brasília-DF, e-mail de contato [PREENCHER: e-mail comercial]. Texto-base para revisão com assessoria jurídica.',
     },
     {
       heading: '2. Dados coletados e finalidade',

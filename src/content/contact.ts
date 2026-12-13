@@ -5,7 +5,7 @@ export const contact = {
   email: '[PREENCHER: e-mail comercial]',
   linkedinUrl: '[PREENCHER: link do LinkedIn da empresa]',
   coverage: 'Nacional',
-  address: '[PREENCHER: endereço da empresa]',
-  office: 'Escritório atual Brasília-DF',
+  office: 'Brasília-DF',
+  address: 'Rua Angelina N. Do Carmos, nº 215 - Arujá, SP, 07400-880',
   calendarEmbedUrl: '[PREENCHER: link do Calendly ou Google Agenda]',
 };
