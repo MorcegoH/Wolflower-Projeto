@@ -5,7 +5,7 @@ export const privacy = {
   sections: [
     {
       heading: '1. Controlador dos dados',
-      body: 'Este site pertence à Wolflower Business Consulting, com sede na Rua Angelina N. Do Carmos, nº 215 - Arujá, SP, 07400-880 e escritório de atuação em Brasília-DF, e-mail de contato [PREENCHER: e-mail comercial]. Texto-base para revisão com assessoria jurídica.',
+      body: 'Este site pertence à Wolflower Business Consulting, com sede na Rua Angelina N. Do Carmos, nº 215 - Arujá, SP, 07400-880 e escritório de atuação em Brasília-DF, e-mail de contato contato@wfcomex.com. Texto-base para revisão com assessoria jurídica.',
     },
     {
       heading: '2. Dados coletados e finalidade',
@@ -25,7 +25,7 @@ export const privacy = {
     },
     {
       heading: '6. Direitos do titular',
-      body: 'Você pode solicitar confirmação de tratamento, acesso, correção, anonimização ou eliminação dos seus dados enviando mensagem para [PREENCHER: e-mail de encarregado/DPO ou comercial]. Texto-base para revisão com assessoria jurídica.',
+      body: 'Você pode solicitar confirmação de tratamento, acesso, correção, anonimização ou eliminação dos seus dados enviando mensagem para contato@wfcomex.com. Texto-base para revisão com assessoria jurídica.',
     },
   ],
 };

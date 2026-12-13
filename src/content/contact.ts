@@ -1,8 +1,8 @@
 export const contact = {
-  whatsappNumber: '[PREENCHER: número com DDI 55 e DDD]',
+  whatsappNumber: '+55 61 99847-1562',
   whatsappMessage:
     'Olá! Vim pelo site da Wolflower e quero conversar sobre a minha operação.',
-  email: '[PREENCHER: e-mail comercial]',
+  email: 'contato@wfcomex.com',
   linkedinUrl: '[PREENCHER: link do LinkedIn da empresa]',
   coverage: 'Nacional',
   office: 'Brasília-DF',
