@@ -4,7 +4,6 @@ import type { LucideIcon } from 'lucide-react';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { CompanyLocation } from '@/components/ui/CompanyLocation';
 import { ContactLink } from '@/components/ui/ContactLink';
-import { PlaceholderText } from '@/components/ui/Placeholder';
 import { WhatsAppLink } from '@/components/ui/WhatsAppLink';
 import { buttonStyles } from '@/components/ui/buttonStyles';
 import { contact } from '@/content/contact';
@@ -15,13 +14,16 @@ export function ContactChannels() {
   return (
     <div className="space-y-5">
       <ChannelCard icon={MessageCircle} title="WhatsApp comercial">
-        <PlaceholderText text={contact.whatsappNumber} />
-        <div className="mt-4">
-          <WhatsAppLink origin="pagina_contato" className={buttonStyles({ size: 'sm' })}>
-            <span>Abrir conversa no WhatsApp</span>
-            <ArrowIcon />
-          </WhatsAppLink>
-        </div>
+        <WhatsAppLink
+          origin="pagina_contato"
+          className={buttonStyles({ size: 'lg', className: 'w-full !justify-between !px-4 text-left' })}
+        >
+          <span>
+            <span className="block text-xs font-semibold">Iniciar conversa</span>
+            <span className="block text-base whitespace-nowrap tabular-nums sm:text-lg">{contact.whatsappNumber}</span>
+          </span>
+          <ArrowIcon />
+        </WhatsAppLink>
       </ChannelCard>
 
       <ChannelCard icon={Mail} title="E-mail e LinkedIn">
