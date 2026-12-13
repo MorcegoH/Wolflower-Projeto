@@ -13,15 +13,6 @@ export interface TrainingCourse {
   topics: string[];
 }
 
-export interface PartnerProfile {
-  id: string;
-  name: string;
-  role: string;
-  frontLead: string;
-  bio: string;
-  linkedin: string;
-}
-
 export interface CaseStudy {
   id: string;
   clientLabel: string;

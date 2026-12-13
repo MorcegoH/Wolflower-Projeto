@@ -166,7 +166,7 @@ export const home = {
   aboutSummary: {
     title: 'Quem está por trás da Wolflower',
     text: 'A Wolflower nasceu da união de profissionais com experiência prática em operações, logística internacional, compras estratégicas, gestão de projetos e experiência do cliente. Juntos, cobrimos a sua empresa de ponta a ponta.',
-    ctaLabel: 'Conheça nossa história',
+    ctaLabel: 'Conheça quem somos',
     photoPlaceholderLabel: 'Espaço reservado para foto dos sócios fundadores',
   },
 

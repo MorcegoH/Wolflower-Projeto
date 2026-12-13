@@ -21,9 +21,9 @@ export const seo = {
       'Treinamento de compras in company, comércio exterior, supply chain, gestão de projetos, KPIs e customer success. Modalidades online, presencial e in company.',
   },
   '/sobre': {
-    title: 'Sobre a Wolflower | Da compra à recompra (wol·FLOW·er)',
+    title: 'Quem somos | Wolflower Business Consulting',
     description:
-      'Conheça o conceito wol·FLOW·er, os sócios especialistas em operações, projetos e clientes e como atuamos de ponta a ponta.',
+      'Conheça Amanda Nascimento, idealizadora da Wolflower, e Heder Santos, cofundador. Consultoria que une custo e receita para empresas que querem subir de patamar.',
   },
   '/diagnostico': {
     title: 'Diagnóstico Flow Gratuito | Wolflower Business Consulting',

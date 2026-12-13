@@ -56,11 +56,15 @@
     <script type="application/ld+json" id="wolflower-schema-base">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
+        "@type": ["Organization", "ProfessionalService"],
         "name": "Wolflower Business Consulting",
         "description": "Consultoria e treinamentos em operações e clientes: compras estratégicas, supply chain, comércio exterior, gestão de projetos, PMO e customer success.",
         "slogan": "Da compra à recompra.",
         "areaServed": "BR",
+        "founder": [
+          { "@type": "Person", "name": "Amanda Nascimento" },
+          { "@type": "Person", "name": "Heder Santos" }
+        ],
         "knowsAbout": [
           "Consultoria em compras estratégicas",
           "Consultoria em supply chain para PMEs",
