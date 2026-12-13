@@ -10,7 +10,7 @@ export function CompanyLocation({ tone = 'light' }: { tone?: 'light' | 'dark' })
         {contact.coverage}
       </p>
       <p>
-        <span className="font-semibold">Escritório de atuação: </span>
+        <span className="font-semibold">Escritório: </span>
         {contact.office}
       </p>
       <p>
