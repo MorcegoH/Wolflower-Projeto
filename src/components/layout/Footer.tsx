@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { WolflowerLogo } from '@/components/brand/WolflowerLogo';
 import { AppLink } from '@/components/ui/AppLink';
 import { CompanyLocation } from '@/components/ui/CompanyLocation';
 import { ContactLink } from '@/components/ui/ContactLink';
@@ -52,11 +51,14 @@ function BrandColumn() {
   return (
     <div className="md:col-span-5">
       <AppLink to="/" className="inline-flex items-center" aria-label={brand.fullName}>
-        <WolflowerLogo variant="dark" />
+        <img
+          src={`${import.meta.env.BASE_URL}brand/wolflower-logo-horizontal-negativo.svg`}
+          alt={brand.fullName}
+          width={220}
+          height={56}
+          className="h-auto w-[180px] sm:w-[220px]"
+        />
       </AppLink>
-      <p className="mt-2 text-sm font-semibold tracking-wide text-[var(--text-gold-on-hero)]">
-        {brand.fullName}
-      </p>
       <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[var(--text-on-hero-secondary)]">
         {brand.descriptor}. {brand.promise}
       </p>
@@ -112,7 +114,7 @@ function ChannelsColumn() {
           <ChannelLabel>WhatsApp</ChannelLabel>
           <WhatsAppLink
             origin="rodape"
-            className="mt-0.5 inline-block text-[var(--text-on-hero)] underline underline-offset-4 hover:text-[var(--text-gold-on-hero)]"
+            className="mt-0.5 inline-block text-[var(--text-on-hero)] hover:text-[var(--text-gold-on-hero)]"
           >
             <PlaceholderText text={contact.whatsappNumber} tone="dark" />
           </WhatsAppLink>

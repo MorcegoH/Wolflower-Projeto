@@ -3,6 +3,9 @@ import { seo } from '../src/content/seo.ts';
 import { APP_ROUTES } from '../src/lib/routes.ts';
 import type { AppRoute } from '../src/lib/routes.ts';
 
+/** Linha do JSON-LD em index.html que o build troca pela propriedade "logo". */
+const LOGO_MARKER = /"__LOGO__": "",/;
+
 interface StaticPagesOptions {
   /** Endereço público do site, sem barra final. Sem ele, sitemap e URLs canônicas são omitidos. */
   siteUrl?: string;
@@ -27,7 +30,7 @@ export function staticPages({ siteUrl }: StaticPagesOptions): Plugin {
       handler(_options, bundle) {
         const shell = bundle['index.html'];
         if (shell?.type !== 'asset') this.error('index.html não encontrado no build.');
-        const template = String(shell.source);
+        const template = withSchemaLogo(String(shell.source), siteUrl);
 
         for (const route of APP_ROUTES) {
           const html = renderRoute(template, route, findPageChunks(bundle, route), base, siteUrl);
@@ -84,7 +87,8 @@ function renderRoute(
     const url = escapeHtml(`${siteUrl}${route}`);
     headTags.push(
       `<link rel="canonical" href="${url}" />`,
-      `<meta property="og:url" content="${url}" />`
+      `<meta property="og:url" content="${url}" />`,
+      ...renderShareImageTags(siteUrl)
     );
   }
 
@@ -101,6 +105,24 @@ function renderRoute(
     html = withMeta(html, `${network}:description`, description);
   }
   return html.replace('</head>', () => `  ${headTags.join('\n    ')}\n  </head>`);
+}
+
+/** Imagem exibida quando o link é compartilhado. Redes sociais exigem URL absoluta. */
+function renderShareImageTags(siteUrl: string): string[] {
+  const image = escapeHtml(`${siteUrl}/brand/og-image.png`);
+  return [
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="Wolflower: Da compra à recompra" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+  ];
+}
+
+/** Sem o endereço público do site (build local), a propriedade "logo" fica de fora. */
+function withSchemaLogo(html: string, siteUrl: string | undefined): string {
+  const logo = siteUrl ? `"logo": ${JSON.stringify(`${siteUrl}/brand/wolflower-icone-512.png`)},` : '';
+  return html.replace(LOGO_MARKER, () => logo);
 }
 
 function renderRobots(siteUrl: string | undefined): string {
