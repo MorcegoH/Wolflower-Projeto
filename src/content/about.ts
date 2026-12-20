@@ -9,6 +9,31 @@ export const about = {
     ],
   },
 
+  brandOrigin: {
+    eyebrow: 'A ORIGEM DA MARCA',
+    title: 'Antes do logo, havia uma imagem.',
+    text: 'A Wolflower começou como uma cena: uma loba serena, cercada de flores, diante de um planeta ligado por conexões. Força e cuidado, operação e cliente, o mundo inteiro conectado. O nosso símbolo é essa mesma cena, reduzida ao essencial.',
+    symbolAlt: 'Símbolo da Wolflower: cabeça de loba em rede dentro de um globo, com flor dourada',
+    pairs: [
+      {
+        title: 'A loba → a cabeça desenhada em rede:',
+        text: 'estratégia, precisão e trabalho em matilha.',
+      },
+      {
+        title: 'As flores → a flor dourada na testa:',
+        text: 'cuidado com clientes e com pessoas.',
+      },
+      {
+        title: 'O planeta → o globo:',
+        text: 'comércio exterior e operação sem fronteira.',
+      },
+      {
+        title: 'Os anéis → os pontos e as linhas:',
+        text: 'as conexões, do fornecedor ao cliente.',
+      },
+    ],
+  },
+
   amanda: {
     id: 'amanda',
     badge: 'Idealizadora e cofundadora da Wolflower',

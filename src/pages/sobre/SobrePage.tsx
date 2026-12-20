@@ -1,6 +1,7 @@
 import { DiagnosticoLink } from '@/components/ui/DiagnosticoLink';
 import { about } from '@/content/about';
 import { AmandaSection } from './AmandaSection';
+import { BrandOriginSection } from './BrandOriginSection';
 import { DuoHero } from './DuoHero';
 import { HederSection } from './HederSection';
 
@@ -8,6 +9,7 @@ export default function SobrePage() {
   return (
     <>
       <DuoHero />
+      <BrandOriginSection />
       <AmandaSection />
       <HederSection />
       <FinalCta />

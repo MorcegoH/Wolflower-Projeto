@@ -1,3 +1,4 @@
+import brandOrigin from '@/assets/images/imagem-alma.webp';
 import portLogistics from '@/assets/images/port-logistics.webp';
 import projectBoard from '@/assets/images/project-board.webp';
 import trainingRoom from '@/assets/images/academy-training-room.webp';
@@ -20,5 +21,10 @@ export const media = {
   trainingRoom: {
     src: trainingRoom,
     alt: 'Sala de treinamento corporativo da Wolflower Academy durante capacitação prática',
+  },
+  /** Uso exclusivo da seção "Da ideia ao símbolo", na página Quem somos. */
+  brandOrigin: {
+    src: brandOrigin,
+    alt: 'Ilustração da origem da Wolflower: uma loba sentada com flores, diante do planeta Terra cercado de anéis de conexão',
   },
 } satisfies Record<string, SiteImage>;
