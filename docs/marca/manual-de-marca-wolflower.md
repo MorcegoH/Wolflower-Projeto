@@ -1,6 +1,6 @@
 # Wolflower — Manual de Marca
 
-Versão 1.0 · 13/12/2026 · Fonte única das decisões de marca da Wolflower.
+Versão 1.1 · 20/12/2026 · Fonte única das decisões de marca da Wolflower.
 
 **Como usar este arquivo:** cole o texto inteiro como contexto antes de pedir qualquer peça a uma IA, a um designer ou a um redator (site, post, proposta, apresentação, e-mail). Tudo o que está aqui já foi decidido. O que ainda não foi decidido está na seção 11 e não deve ser inventado.
 
@@ -261,6 +261,23 @@ Escala do site: H1 52 px (36 no celular), H2 36/28, H3 22/20, corpo 18/17 px, al
 - Fotos reais: os sócios e operação de verdade (armazém, porto, contêineres, sala de treinamento, quadro de projeto), com tratamento levemente azulado.
 - Proibido: aperto de mãos, pessoas apontando para gráficos, ilustrações 3D genéricas, fotos de banco ou geradas por IA no lugar dos sócios.
 
+### 8.6 Imagem-alma
+
+**O que é:** a ilustração que traduz a visão original da marca. Uma loba sentada, com flores no peito, diante do planeta Terra cercado de anéis de conexão. Arquivo: `docs/marca/imagem-alma-wolflower.png` (1024 x 1024 px).
+
+**O que ela representa:** a loba é a estratégia e a força da operação; as flores são o cuidado com clientes e pessoas; o planeta é o comércio exterior e a operação sem fronteira; os anéis são as conexões da cadeia, do fornecedor ao cliente. O logotipo A2 é a síntese desta imagem.
+
+**Onde usar:**
+
+- Página "Quem somos", junto ao texto sobre o significado do nome.
+- Post de lançamento e conteúdos de origem da marca ("da ideia ao símbolo": imagem-alma e, em seguida, o logotipo A2).
+- Primeiro slide de apresentações institucionais e palestras.
+- Materiais internos de cultura.
+
+**Onde não usar:** no lugar do logotipo, em favicon, assinatura de e-mail, papelaria, anúncios ou qualquer aplicação pequena. A imagem não é a identidade visual do dia a dia: suas cores (turquesa, rosa, laranja) ficam fora da paleta e ela não reduz bem.
+
+**Regras:** não recortar a loba sem o planeta, não aplicar textos por cima do rosto da loba, não alterar as cores para "encaixar" na paleta. Quando aparecer ao lado do logotipo, deixar claro qual é o símbolo oficial (o A2).
+
 ---
 
 ## 9. Aplicações já definidas
@@ -297,6 +314,7 @@ Escala do site: H1 52 px (36 no celular), H2 36/28, H3 22/20, corpo 18/17 px, al
 - **Números dos sócios:** confirmar a base dos "15+ anos" e dos percentuais antes de publicar.
 - **Carga horária e formato** de cada treinamento.
 - **Arte-final do logo:** opcional, refino de curvas por um designer antes de imprimir em escala.
+- **Imagem-alma:** confirmar a origem (ferramenta de IA ou ilustrador) e os direitos de uso antes de publicar; definir quem assina a história da imagem no site, de forma coerente com o "Quem somos".
 
 ---
 

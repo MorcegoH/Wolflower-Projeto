@@ -19,6 +19,10 @@ Todos os SVG têm o texto convertido em curvas e todos os PNG têm fundo transpa
 
 A flor dourada de cinco pétalas faz parte do símbolo em todas as versões. A única exceção é o favicon, onde ela vira um ponto dourado porque as pétalas não aparecem em 16 a 48 px.
 
+## Imagem-alma
+
+`imagem-alma-wolflower.png` é a ilustração que traduz a visão original da marca: a loba sentada com flores, diante do planeta cercado de conexões. Ela conta a origem da marca (Quem somos, post de lançamento, abertura de apresentações) e não substitui o logotipo. Regras de uso na seção 8.6 do manual.
+
 ## Arquivos usados pelo site
 
 A pasta `public/brand/` na raiz do repositório tem os arquivos que o site carrega: símbolo do header, logo do rodapé, favicons, imagem de compartilhamento (`og-image.png`, 1200 x 630) e ícone para os dados estruturados. O Vite publica essa pasta como `brand/`, então no código o caminho deve usar a base do site: `` `${import.meta.env.BASE_URL}brand/wolflower-simbolo.svg` ``.
