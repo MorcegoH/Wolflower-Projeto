@@ -265,7 +265,9 @@ Escala do site: H1 52 px (36 no celular), H2 36/28, H3 22/20, corpo 18/17 px, al
 
 **O que é:** a ilustração que traduz a visão original da marca. Uma loba sentada, com flores no peito, diante do planeta Terra cercado de anéis de conexão. Arquivo: `docs/marca/imagem-alma-wolflower.png` (1024 x 1024 px).
 
-**Origem:** criada com inteligência artificial, a partir das ideias e da direção de Heder Santos. É a 17ª versão, resultado de ajustes sucessivos. Se alguém perguntar, dizer isso com transparência; não apresentar como trabalho de um ilustrador.
+**Origem:** criada com inteligência artificial (Google Gemini, plano Plus), a partir das ideias e da direção de Heder Santos. É a 17ª versão, resultado de ajustes sucessivos. Se alguém perguntar, dizer isso com transparência; não apresentar como trabalho de um ilustrador.
+
+**Termos de uso:** consultados em 20/12/2026 (Termos de Serviço do Google, em vigor desde 30/07/2026). O Google não reivindica a propriedade do conteúdo gerado e proíbe levar alguém a acreditar que ele foi feito por uma pessoa. Os termos gerais não proíbem o uso comercial, mas também não o autorizam de forma expressa.
 
 **O que ela representa:** a loba é a estratégia e a força da operação; as flores são o cuidado com clientes e pessoas; o planeta é o comércio exterior e a operação sem fronteira; os anéis são as conexões da cadeia, do fornecedor ao cliente. O logotipo A2 é a síntese desta imagem.
 
@@ -316,7 +318,7 @@ Escala do site: H1 52 px (36 no celular), H2 36/28, H3 22/20, corpo 18/17 px, al
 - **Números dos sócios:** confirmar a base dos "15+ anos" e dos percentuais antes de publicar.
 - **Carga horária e formato** de cada treinamento.
 - **Arte-final do logo:** opcional, refino de curvas por um designer antes de imprimir em escala.
-- **Imagem-alma:** registrar qual ferramenta de IA foi usada e conferir se os termos dela permitem uso comercial; definir quem assina a história da imagem no site, de forma coerente com o "Quem somos".
+- **Imagem-alma:** definir quem assina a história da imagem no site, de forma coerente com o "Quem somos".
 
 ---
 
