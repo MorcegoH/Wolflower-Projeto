@@ -135,7 +135,6 @@ export const about = {
     subtitle:
       'Estrategista de Processos, Clientes e Receita. Ele entra onde o cliente reclama, o funil trava ou o custo sobe, e devolve uma operação organizada, medida e com pessoas preparadas para sustentá-la.',
     quote: 'Quase todo problema que aparece no cliente nasceu antes, dentro de um processo.',
-    photoLabel: 'Espaço reservado para a foto profissional de Heder Santos',
     journey: {
       title: 'Trajetória',
       paragraphs: [

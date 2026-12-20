@@ -1,10 +1,10 @@
 import { ChartColumn, Filter, Network, Repeat, Star, Target } from 'lucide-react';
 import { AppLink } from '@/components/ui/AppLink';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
-import { PartnerPhotoPlaceholder } from '@/components/ui/Placeholder';
 import { Reveal } from '@/components/ui/Reveal';
 import { buttonStyles } from '@/components/ui/buttonStyles';
 import { about } from '@/content/about';
+import { media } from '@/content/media';
 import { NumbersBand } from './NumbersBand';
 
 const ICONS = {
@@ -17,7 +17,7 @@ const ICONS = {
 };
 
 export function HederSection() {
-  const { id, badge, name, subtitle, quote, photoLabel, journey, solves, numbers, education } =
+  const { id, badge, name, subtitle, quote, journey, solves, numbers, education } =
     about.heder;
 
   return (
@@ -31,8 +31,15 @@ export function HederSection() {
           <div className="mx-auto max-w-4xl">
             <div className="grid items-center gap-8 md:grid-cols-[220px_1fr]">
               <div className="w-full max-w-[220px]">
-                {/* TODO: inserir foto profissional */}
-                <PartnerPhotoPlaceholder label={photoLabel} orientation="portrait" />
+                <img
+                  src={media.hederPhoto.src}
+                  alt={media.hederPhoto.alt}
+                  width={720}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="wf-photo h-auto w-full rounded-[8px] border border-[var(--border-subtle)]"
+                />
               </div>
               <div>
                 <p className="text-xs font-bold tracking-[0.14em] text-[var(--text-gold)] uppercase">

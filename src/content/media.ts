@@ -1,3 +1,4 @@
+import hederPhoto from '@/assets/images/heder-santos.webp';
 import brandOrigin from '@/assets/images/imagem-alma.webp';
 import portLogistics from '@/assets/images/port-logistics.webp';
 import projectBoard from '@/assets/images/project-board.webp';
@@ -26,5 +27,9 @@ export const media = {
   brandOrigin: {
     src: brandOrigin,
     alt: 'Ilustração da origem da Wolflower: uma loba sentada com flores, diante do planeta Terra cercado de anéis de conexão',
+  },
+  hederPhoto: {
+    src: hederPhoto,
+    alt: 'Heder Santos, cofundador da Wolflower, em uma reunião de trabalho',
   },
 } satisfies Record<string, SiteImage>;
